@@ -7,10 +7,10 @@ import MapsHomeWorkOutlinedIcon from '@mui/icons-material/MapsHomeWorkOutlined';
 import { useDesignSystem } from "@/context/DesignSystemContext"
 
 /**
- * @param {{data?: {title?: string, company?: string, description?: string, technologies?: string[], startDate?: Date, endDate?: Date, workType?: "Remoto" | "Híbrido" | "Presencial" | "Freelancer"}}} props
+ * @param {{data?: {title?: string, company?: string, image?: string, description?: string, technologies?: string[], startDate?: Date, endDate?: Date, workType?: "Remoto" | "Híbrido" | "Presencial" | "Freelancer"}}} props
  */
 function ExperienceCard({ data = {} }) {
-  const { title, company, description, technologies = [], workType } = data
+  const { title, company, image, description, technologies = [], workType } = data
   const { tokens } = useDesignSystem()
 
   const isCurrent = Boolean(data.startDate) && !data.endDate
@@ -57,10 +57,27 @@ function ExperienceCard({ data = {} }) {
                 borderColor: tokens.border,
                 color: tokens.secondaryInk,
                 flexShrink: 0,
-                bgcolor: tokens.hoverFill
+                bgcolor: tokens.hoverFill,
+                overflow: "hidden"
               }}
             >
-              <MapsHomeWorkOutlinedIcon fontSize="small" />
+              {image ? (
+                <Box
+                  component="img"
+                  src={image}
+                  alt={company || title || "Empresa"}
+                  loading="lazy"
+                  decoding="async"
+                  sx={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block"
+                  }}
+                />
+              ) : (
+                <MapsHomeWorkOutlinedIcon fontSize="small" />
+              )}
             </Box>
             <Stack spacing={0.25}>
               <Typography
