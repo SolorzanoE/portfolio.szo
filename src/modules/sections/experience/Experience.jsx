@@ -16,8 +16,20 @@ import { useDesignSystem } from "@/context/DesignSystemContext";
 function Experience() {
   const { tokens } = useDesignSystem();
 
-  const sortExperience = [...experience]
-    .sort((a, b) => a.startDate.getTime() - b.startDate.getTime())
+  const sortExperience = [...experience].sort((a, b) => {
+    const aCurrent = !a.endDate
+    const bCurrent = !b.endDate
+    if (aCurrent !== bCurrent) {
+      return aCurrent ? -1 : 1
+    }
+
+    const startDiff = b.startDate.getTime() - a.startDate.getTime()
+    if (startDiff !== 0) {
+      return startDiff
+    }
+
+    return (b.endDate?.getTime() ?? 0) - (a.endDate?.getTime() ?? 0)
+  })
 
   return (
     <Stack
@@ -39,7 +51,7 @@ function Experience() {
         }}
       >
         {sortExperience.map((data, idx) => (
-          <TimelineItem key={data.title ?? idx}>
+          <TimelineItem key={`${data.company}-${data.title}-${data.startDate.getTime()}`}>
             <TimelineSeparator>
               <TimelineDot
                 sx={{

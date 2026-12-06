@@ -7,12 +7,13 @@ import MapsHomeWorkOutlinedIcon from '@mui/icons-material/MapsHomeWorkOutlined';
 import { useDesignSystem } from "@/context/DesignSystemContext"
 
 /**
- * @param {{data?: {title?: string, company?: string, description?: string, technologies?: string[], startDate?: Date, endDate?: Date}}} props
+ * @param {{data?: {title?: string, company?: string, description?: string, technologies?: string[], startDate?: Date, endDate?: Date, workType?: "Remoto" | "Híbrido" | "Presencial" | "Freelancer"}}} props
  */
 function ExperienceCard({ data = {} }) {
-  const { title, company, description, technologies = [] } = data
+  const { title, company, description, technologies = [], workType } = data
   const { tokens } = useDesignSystem()
 
+  const isCurrent = Boolean(data.startDate) && !data.endDate
   const startDate = data.startDate
     ?.toLocaleDateString('es-ES', { month: 'short', year: 'numeric' }).replace('de', '')
   const endDate = data.endDate
@@ -85,34 +86,79 @@ function ExperienceCard({ data = {} }) {
             </Stack>
           </Stack>
 
-          <Box
-            sx={{
-              paddingInline: 1.25,
-              paddingBlock: 0.5,
-              borderRadius: tokens.layout.radius.sm,
-              border: "1px solid",
-              borderColor: tokens.border,
-              bgcolor: "transparent",
-              fontFamily: tokens.typography.family.mono,
-              fontSize: "0.7rem",
-              color: tokens.mutedInk,
-              letterSpacing: "0.05em",
-              whiteSpace: "nowrap"
-            }}
+          <Stack
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            flexWrap="wrap"
+            useFlexGap
           >
-            {`${startDate || 'Fecha'}`} - {`${endDate || 'Fecha'}`}
-          </Box>
+            {workType && (
+              <Box
+                sx={{
+                  paddingInline: 1.25,
+                  paddingBlock: 0.5,
+                  borderRadius: tokens.layout.radius.sm,
+                  border: "1px solid",
+                  borderColor: tokens.border,
+                  bgcolor: tokens.washFill,
+                  fontFamily: tokens.typography.family.mono,
+                  fontSize: "0.7rem",
+                  color: tokens.secondaryInk,
+                  letterSpacing: "0.05em",
+                  whiteSpace: "nowrap"
+                }}
+              >
+                {workType}
+              </Box>
+            )}
+            <Box
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 0.75,
+                paddingInline: 1.25,
+                paddingBlock: 0.5,
+                borderRadius: tokens.layout.radius.sm,
+                border: "1px solid",
+                borderColor: tokens.border,
+                bgcolor: "transparent",
+                fontFamily: tokens.typography.family.mono,
+                fontSize: "0.7rem",
+                color: tokens.mutedInk,
+                letterSpacing: "0.05em",
+                whiteSpace: "nowrap"
+              }}
+            >
+              {isCurrent && (
+                <Box
+                  aria-hidden
+                  sx={{
+                    width: 6,
+                    height: 6,
+                    borderRadius: tokens.layout.radius.circular,
+                    bgcolor: tokens.badges.availableDot,
+                    animation: "pulseDot 2s ease-in-out infinite",
+                    flexShrink: 0
+                  }}
+                />
+              )}
+              {`${startDate || 'Fecha'}`} - {`${endDate || (isCurrent ? 'Actualidad' : 'Fecha')}`}
+            </Box>
+          </Stack>
         </Stack>
 
-        <Typography
-          sx={{
-            color: tokens.secondaryInk,
-            fontSize: "0.95rem",
-            lineHeight: 1.7
-          }}
-        >
-          {description || "Descripción de tus responsabilidades y logros en este rol."}
-        </Typography>
+        {description && (
+          <Typography
+            sx={{
+              color: tokens.secondaryInk,
+              fontSize: "0.95rem",
+              lineHeight: 1.7
+            }}
+          >
+            {description}
+          </Typography>
+        )}
 
         {technologies.length > 0 && (
           <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
