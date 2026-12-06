@@ -1,4 +1,4 @@
-import { dataSection } from "@/data/dataSection"
+import { section } from "@/data/section"
 import EmailOutlined from "@mui/icons-material/EmailOutlined"
 import GitHub from "@mui/icons-material/GitHub"
 import LinkedIn from "@mui/icons-material/LinkedIn"
@@ -44,7 +44,7 @@ function Home() {
 
   return (
     <Stack
-      id={dataSection.home.id}
+      id={section.home.id}
       direction={{ xs: "column-reverse", md: "row" }}
       spacing={{ xs: 5, md: 8 }}
       sx={{
@@ -195,7 +195,7 @@ function Home() {
 
           <Button
             variant="outlined"
-            href={`#${dataSection.project.id}`}
+            href={`#${section.project.id}`}
             sx={{
               borderColor: tokens.border,
               color: tokens.primaryInk,

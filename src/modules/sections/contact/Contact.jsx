@@ -9,7 +9,7 @@ import LinkedIn from "@mui/icons-material/LinkedIn"
 import ArrowOutward from "@mui/icons-material/ArrowOutward"
 import { EMAIL_ADDRESS, GITHUB_URL, LINKEDIN_URL } from "@root/config"
 import { useDesignSystem } from "@/context/DesignSystemContext"
-import { dataSection } from "@/data/dataSection"
+import { section } from "@/data/section"
 import SectionHeader from "@/components/SectionHeader"
 import MotionFade from "@/components/motion/MotionFade"
 
@@ -18,7 +18,7 @@ function Contact() {
 
   return (
     <Stack
-      id={dataSection.contact.id}
+      id={section.contact.id}
       sx={{
         paddingBlock: { xs: 8, md: 14 }
       }}

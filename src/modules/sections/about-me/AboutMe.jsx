@@ -1,5 +1,5 @@
 import SectionHeader from "@/components/SectionHeader"
-import { dataSection } from "@/data/dataSection"
+import { section } from "@/data/section"
 import Box from "@mui/material/Box"
 import Grid from "@mui/material/Grid"
 import Stack from "@mui/material/Stack"
@@ -13,7 +13,7 @@ const AboutMe = () => {
 
   return (
     <Stack
-      id={dataSection.aboutMe.id}
+      id={section.aboutMe.id}
       sx={{
         paddingBlock: { xs: 8, md: 14 }
       }}

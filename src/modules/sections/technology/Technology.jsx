@@ -5,8 +5,8 @@ import Typography from "@mui/material/Typography"
 import { useTheme } from "@mui/material/styles"
 import TechnologyChip from "./TechnologyChip"
 import { useState } from "react"
-import { dataTechnologies } from "@/data/dataTechnologies"
-import { dataSection } from "@/data/dataSection"
+import { technologies } from "@/data/technologies"
+import { section } from "@/data/section"
 import SectionHeader from "@/components/SectionHeader"
 import { useDesignSystem } from "@/context/DesignSystemContext"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
@@ -26,12 +26,12 @@ const Technology = () => {
   /** @param {string} item */
   const handleClick = (item) => setSelectedChip(item)
 
-  const filterTechnology = dataTechnologies
+  const filterTechnology = technologies
     .filter(data => selectedChip === "Todos" ? true : data.area === selectedChip)
 
   return (
     <Stack
-      id={dataSection.technology.id}
+      id={section.technology.id}
       sx={{
         paddingBlock: { xs: 8, md: 12 }
       }}

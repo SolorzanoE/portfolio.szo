@@ -6,9 +6,9 @@ import TimelineConnector from '@mui/lab/TimelineConnector';
 import TimelineContent from '@mui/lab/TimelineContent';
 import TimelineDot from '@mui/lab/TimelineDot';
 import { timelineItemClasses } from "@mui/lab/TimelineItem";
-import { dataExperience } from "@/data/dataExperience";
+import { experience } from "@/data/experience";
 import ExperienceCard from "./ExperienceCard";
-import { dataSection } from "@/data/dataSection";
+import { section } from "@/data/section";
 import SectionHeader from "@/components/SectionHeader";
 import MotionFade from "@/components/motion/MotionFade";
 import { useDesignSystem } from "@/context/DesignSystemContext";
@@ -16,12 +16,12 @@ import { useDesignSystem } from "@/context/DesignSystemContext";
 function Experience() {
   const { tokens } = useDesignSystem();
 
-  const sortExperience = [...dataExperience]
+  const sortExperience = [...experience]
     .sort((a, b) => a.startDate.getTime() - b.startDate.getTime())
 
   return (
     <Stack
-      id={dataSection.experience.id}
+      id={section.experience.id}
       sx={{
         paddingBlock: { xs: 8, md: 14 }
       }}
@@ -60,7 +60,7 @@ function Experience() {
                   }
                 }}
               />
-              {idx < dataExperience.length - 1 && (
+              {idx < experience.length - 1 && (
                 <TimelineConnector
                   sx={{
                     bgcolor: tokens.border,
