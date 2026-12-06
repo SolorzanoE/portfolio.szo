@@ -1,22 +1,18 @@
 <div align="center">
 
-# Eduardo Solórzano — Portfolio
+# Eduardo Solórzano
 
-**Portafolio Web Profesional · Software Engineer**  
-*Diseñado bajo una estética Scandinavian Editorial.*
+**Portafolio Web Profesional**  
 
 [![React](https://img.shields.io/badge/React-19.2-20232A?style=flat&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7.2-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Material UI](https://img.shields.io/badge/Material_UI-7.3-007FFF?style=flat&logo=mui&logoColor=white)](https://mui.com/)
-[![Design System](https://img.shields.io/badge/Design_System-Scandinavian_Editorial-000000?style=flat)](https://github.com/SolorzanoE/portfolio.szo)
 
 <br />
 
 [![Vista previa del portafolio](./public/og-image.png)](https://solorzanoszo.vercel.app)
 
 <br />
-
-[Ver Portafolio en Vivo](https://solorzanoszo.vercel.app)
 
 </div>
 
@@ -90,18 +86,3 @@ La implementación mantiene una única fuente de verdad en `src/design-system/`:
    ```bash
    npm run preview
    ```
-
----
-
-## Contacto
-
-* **Nombre**: Eduardo Solórzano
-* **Correo**: [eduardo.solorzano.dev@gmail.com](mailto:eduardo.solorzano.dev@gmail.com)
-* **LinkedIn**: [in/szoss](https://www.linkedin.com/in/szoss/)
-* **GitHub**: [@SolorzanoE](https://github.com/SolorzanoE)
-
----
-
-<div align="center">
-  <sub>Desarrollado con dedicación y enfoque en ingeniería de software · © Eduardo Solórzano</sub>
-</div>
