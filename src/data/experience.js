@@ -9,7 +9,7 @@
  */
 
 /** @type {Experience[]} */
-export const dataExperience = [
+export const experience = [
   {
     title: "Practicas Profesionales",
     company: "INIFAP",

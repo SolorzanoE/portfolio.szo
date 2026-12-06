@@ -14,7 +14,7 @@ import cacaoImage from "@/assets/projects/cacao-image.webp"
  */
 
 /** @type {Project[]} */
-export const dataProject = [
+export const project = [
   {
     title: "Serviicy",
     description: "Sistema gestor de pólizas de usuarios, orientado al soporte de servicios.",

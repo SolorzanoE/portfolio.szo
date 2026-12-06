@@ -1,4 +1,4 @@
-export const dataSection = {
+export const section = {
   home: {
     id: "home",
     name: "Inicio"

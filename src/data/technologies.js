@@ -242,7 +242,7 @@ const tool = [
 ]
 
 /** @type {Technology[]} */
-export const dataTechnologies = [
+export const technologies = [
   ...withArea(backend, "Backend"),
   ...withArea(frontend, "Frontend"),
   ...withArea(mobile, "Mobile"),
