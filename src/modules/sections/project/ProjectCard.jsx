@@ -1,9 +1,9 @@
 import Box from "@mui/material/Box"
-import Button from "@mui/material/Button"
 import Chip from "@mui/material/Chip"
 import IconButton from "@mui/material/IconButton"
 import Paper from "@mui/material/Paper"
 import Stack from "@mui/material/Stack"
+import Tooltip from "@mui/material/Tooltip"
 import Typography from "@mui/material/Typography"
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward"
 import GitHubIcon from "@mui/icons-material/GitHub"
@@ -17,7 +17,7 @@ const ProjectCard = ({ data = {} }) => {
     title,
     description,
     image,
-    imageFit = "cover",
+    imageFit = "contain",
     technologies = [],
     demoUrl,
     repoUrl
@@ -31,7 +31,6 @@ const ProjectCard = ({ data = {} }) => {
     <Paper
       elevation={0}
       sx={{
-        height: "100%",
         borderRadius: tokens.layout.radius.lg,
         border: "1px solid",
         borderColor: tokens.border,
@@ -47,12 +46,6 @@ const ProjectCard = ({ data = {} }) => {
         },
         "&:hover .project-cover": {
           transform: "scale(1.02)"
-        },
-        "&:hover .project-arrow": {
-          transform: "translate(2px, -2px)",
-          color: tokens.primaryInk,
-          borderColor: tokens.strongBorder,
-          bgcolor: tokens.hoverFill
         }
       }}
     >
@@ -128,7 +121,7 @@ const ProjectCard = ({ data = {} }) => {
       </Box>
 
       <Stack spacing={1.75} sx={{ padding: { xs: 2.5, md: 3 }, flex: 1 }}>
-        <Stack direction="row" alignItems="flex-start" justifyContent="space-between" spacing={2}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={1.5}>
           <Typography
             component={primaryUrl ? "a" : "h3"}
             href={primaryUrl || undefined}
@@ -153,27 +146,64 @@ const ProjectCard = ({ data = {} }) => {
             {title || "Título del proyecto"}
           </Typography>
 
-          <IconButton
-            className="project-arrow"
-            size="small"
-            href={demoUrl || "#"}
-            target={demoUrl ? "_blank" : undefined}
-            rel={demoUrl ? "noreferrer" : undefined}
-            aria-label="Abrir proyecto"
-            sx={{
-              flexShrink: 0,
-              display: demoUrl ? "inherit" : "none",
-              width: { xs: 36, sm: 32 },
-              height: { xs: 36, sm: 32 },
-              border: "1px solid",
-              borderColor: tokens.border,
-              color: tokens.primaryInk,
-              borderRadius: tokens.layout.radius.sm,
-              transition: `all ${tokens.layout.motion.standard}`
-            }}
-          >
-            <ArrowOutwardIcon sx={{ fontSize: 18 }} />
-          </IconButton>
+          {(repoUrl || demoUrl) && (
+            <Stack direction="row" spacing={0.25} alignItems="center" sx={{ flexShrink: 0 }}>
+              {repoUrl && (
+                <Tooltip title="Ver código" arrow>
+                  <IconButton
+                    size="small"
+                    href={repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Ver código"
+                    sx={{
+                      width: 30,
+                      height: 30,
+                      color: tokens.mutedInk,
+                      borderRadius: tokens.layout.radius.sm,
+                      transition: `all ${tokens.layout.motion.fast}`,
+                      "&:hover": {
+                        color: tokens.primaryInk,
+                        bgcolor: tokens.hoverFill
+                      }
+                    }}
+                  >
+                    <GitHubIcon sx={{ fontSize: 16 }} />
+                  </IconButton>
+                </Tooltip>
+              )}
+              {demoUrl && (
+                <Tooltip title="Demo en vivo" arrow>
+                  <IconButton
+                    size="small"
+                    href={demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Demo en vivo"
+                    sx={{
+                      width: 30,
+                      height: 30,
+                      color: tokens.mutedInk,
+                      borderRadius: tokens.layout.radius.sm,
+                      transition: `all ${tokens.layout.motion.fast}`,
+                      "& svg": {
+                        transition: `transform ${tokens.layout.motion.fast}`
+                      },
+                      "&:hover": {
+                        color: tokens.primaryInk,
+                        bgcolor: tokens.hoverFill
+                      },
+                      "&:hover svg": {
+                        transform: "translate(1.5px, -1.5px)"
+                      }
+                    }}
+                  >
+                    <ArrowOutwardIcon sx={{ fontSize: 17 }} />
+                  </IconButton>
+                </Tooltip>
+              )}
+            </Stack>
+          )}
         </Stack>
 
         <Typography
@@ -225,67 +255,6 @@ const ProjectCard = ({ data = {} }) => {
             </Typography>
           )}
         </Stack>
-
-        {(demoUrl || repoUrl) && (
-          <Stack direction="row" spacing={1} sx={{ paddingTop: 1 }}>
-            {repoUrl && (
-              <Button
-                size="small"
-                variant="outlined"
-                href={repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                startIcon={<GitHubIcon sx={{ fontSize: 16 }} />}
-                sx={{
-                  fontSize: tokens.typography.size.micro,
-                  py: 0.6,
-                  px: 1.5,
-                  minHeight: 36,
-                  borderRadius: tokens.layout.radius.sm,
-                  borderColor: tokens.border,
-                  color: tokens.secondaryInk,
-                  textTransform: "none",
-                  transition: `all ${tokens.layout.motion.fast}`,
-                  "&:hover": {
-                    borderColor: tokens.strongBorder,
-                    color: tokens.primaryInk,
-                    bgcolor: tokens.hoverFill
-                  }
-                }}
-              >
-                Ver código
-              </Button>
-            )}
-            {demoUrl && (
-              <Button
-                size="small"
-                variant="contained"
-                disableElevation
-                href={demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                endIcon={<ArrowOutwardIcon sx={{ fontSize: 14 }} />}
-                sx={{
-                  fontSize: tokens.typography.size.micro,
-                  py: 0.6,
-                  px: 1.5,
-                  minHeight: 36,
-                  borderRadius: tokens.layout.radius.sm,
-                  bgcolor: tokens.accent.main,
-                  color: tokens.accent.contrast,
-                  textTransform: "none",
-                  transition: "opacity 0.2s ease",
-                  "&:hover": {
-                    bgcolor: tokens.accent.main,
-                    opacity: 0.88
-                  }
-                }}
-              >
-                Demo en vivo
-              </Button>
-            )}
-          </Stack>
-        )}
       </Stack>
     </Paper>
   )
