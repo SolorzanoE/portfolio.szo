@@ -2,11 +2,15 @@ import apacheIcon from "@/assets/technologies/backend/apache.svg?no-inline"
 import springBootIcon from "@/assets/technologies/backend/spring-boot.svg?no-inline"
 import springSecurityIcon from "@/assets/technologies/backend/spring-security.svg?no-inline"
 import postgresqlIcon from "@/assets/technologies/database/postgresql.svg?no-inline"
+import astroOnDarkIcon from "@/assets/technologies/frontend/astro-on-dark.svg?no-inline"
+import astroOnLightIcon from "@/assets/technologies/frontend/astro-on-light.svg?no-inline"
 import css3Icon from "@/assets/technologies/frontend/css3.svg?no-inline"
 import html5Icon from "@/assets/technologies/frontend/html5.svg?no-inline"
+import i18nIcon from "@/assets/technologies/frontend/i18n.svg?no-inline"
 import materialUiIcon from "@/assets/technologies/frontend/material-ui.svg?no-inline"
 import nextjsOnDarkIcon from "@/assets/technologies/frontend/nextjs-on-dark.svg?no-inline"
 import nextjsOnLightIcon from "@/assets/technologies/frontend/nextjs-on-light.svg?no-inline"
+import shadcnIcon from "@/assets/technologies/frontend/shadcn.svg?no-inline"
 import tailwindCssIcon from "@/assets/technologies/frontend/tailwindcss.svg?no-inline"
 import cIcon from "@/assets/technologies/language/c.svg?no-inline"
 import javaIcon from "@/assets/technologies/language/java.svg?no-inline"
@@ -14,6 +18,9 @@ import javascriptIcon from "@/assets/technologies/language/javascript.svg?no-inl
 import sqlIcon from "@/assets/technologies/language/sql.svg?no-inline"
 import typescriptIcon from "@/assets/technologies/language/typescript.svg?no-inline"
 import cloudflareIcon from "@/assets/technologies/service/cloudflare.svg?no-inline"
+import neonOnDarkIcon from "@/assets/technologies/service/neon-on-dark.svg?no-inline"
+import neonOnLightIcon from "@/assets/technologies/service/neon-on-light.svg?no-inline"
+import openshiftIcon from "@/assets/technologies/service/openshift.svg?no-inline"
 import renderIcon from "@/assets/technologies/service/render.svg?no-inline"
 import supabaseIcon from "@/assets/technologies/service/supabase.svg?no-inline"
 import vercelOnDarkIcon from "@/assets/technologies/service/vercel-on-dark.svg?no-inline"
@@ -91,12 +98,26 @@ const frontend = [
     imageDark: nextjsOnDarkIcon
   },
   {
+    name: "Astro",
+    image: astroOnLightIcon,
+    imageDark: astroOnDarkIcon
+  },
+  {
     name: "Tailwind CSS",
     image: tailwindCssIcon
   },
   {
     name: "Material UI",
     image: materialUiIcon
+  },
+  {
+    name: "shadcn/ui",
+    image: shadcnIcon,
+    invertOnDark: true
+  },
+  {
+    name: "i18n",
+    image: i18nIcon
   }
 ]
 
@@ -136,6 +157,15 @@ const service = [
   {
     name: "Cloudflare",
     image: cloudflareIcon
+  },
+  {
+    name: "Neon",
+    image: neonOnLightIcon,
+    imageDark: neonOnDarkIcon
+  },
+  {
+    name: "OpenShift",
+    image: openshiftIcon
   }
 ]
 
