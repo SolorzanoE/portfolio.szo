@@ -1,9 +1,14 @@
+import compusurLogo from "@/assets/experience/compusur.webp"
+import inifapLogo from "@/assets/experience/inifap.webp"
+import itmLogo from "@/assets/experience/itm.webp"
+
 /**
  * @typedef {"Remoto" | "Híbrido" | "Presencial" | "Freelancer"} WorkType
  *
  * @typedef {Object} Experience
  * @property {string} title
  * @property {string} company
+ * @property {string} [image]
  * @property {Date} startDate
  * @property {Date} [endDate]
  * @property {WorkType} workType
@@ -16,6 +21,7 @@ export const experience = [
   {
     title: "Web Developer",
     company: "Information & Technology Management",
+    image: itmLogo,
     startDate: new Date("2026-07-01"),
     workType: "Remoto",
     technologies: ["React", "OpenShift", "shadcn/ui", "i18n", "Tailwind CSS"]
@@ -23,6 +29,7 @@ export const experience = [
   {
     title: "Software Engineer",
     company: "Compusur",
+    image: compusurLogo,
     startDate: new Date("2026-07-01"),
     endDate: new Date("2026-11-01"),
     workType: "Híbrido",
@@ -39,6 +46,7 @@ export const experience = [
   {
     title: "Software Engineer",
     company: "Compusur",
+    image: compusurLogo,
     startDate: new Date("2025-12-22"),
     endDate: new Date("2026-06-27"),
     workType: "Presencial",
@@ -57,6 +65,7 @@ export const experience = [
   {
     title: "Database Manager",
     company: "INIFAP",
+    image: inifapLogo,
     startDate: new Date("2024-06-01"),
     endDate: new Date("2024-12-01"),
     workType: "Presencial",
