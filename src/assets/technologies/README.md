@@ -11,7 +11,9 @@ CDNs at runtime.
 
 ## Official brand assets
 
+- `frontend/astro-on-*.svg`: Astro icon variants from https://astro.build/press/
 - `frontend/tailwindcss.svg`: Tailwind CSS brand mark from https://tailwindcss.com/brand
+- `service/neon-on-*.svg`: Neon logomark variants from https://neon.com/brand
 - `tool/linear-on-*.svg`: Linear logo variants from https://linear.app/brand
 - `frontend/nextjs-on-*.svg`: Next.js symbol variants from https://vercel.com/geist/brands
 - `service/vercel-on-*.svg`: Vercel symbol variants from https://vercel.com/geist/brands
