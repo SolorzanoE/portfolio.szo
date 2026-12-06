@@ -210,10 +210,10 @@ La fuente de verdad para nuevas decisiones tipográficas es `typographyTokens`, 
 
 El contenido se mantiene como módulos JavaScript versionados, con contratos JSDoc comprobados mediante `checkJs`.
 
-- `dataSection.js`: ids y nombres de navegación.
-- `dataExperience.js`: empresa, fechas, descripción y tecnologías de cada experiencia.
-- `dataProject.js`: título, descripción, imagen, tecnologías y repositorio opcional.
-- `dataTechnologies.js`: tecnologías agrupadas por área, con iconos para modo claro/oscuro y reglas opcionales de inversión.
+- `section.js`: ids y nombres de navegación.
+- `experience.js`: empresa, fechas, descripción y tecnologías de cada experiencia.
+- `project.js`: título, descripción, imagen, tecnologías y repositorio opcional.
+- `technologies.js`: tecnologías agrupadas por área, con iconos para modo claro/oscuro y reglas opcionales de inversión.
 - `config.js`: URL del sitio, GitHub, LinkedIn y correo público.
 
 ### Fechas
@@ -223,7 +223,7 @@ Las fechas de experiencia se crean como objetos `Date` y se formatean en `Experi
 ### Agregar un proyecto
 
 1. Añadir la imagen optimizada en `src/assets/projects/`.
-2. Importarla en `src/data/dataProject.js`.
+2. Importarla en `src/data/project.js`.
 3. Añadir un objeto con `title`, `description`, `image` y `technologies`.
 4. Incluir `repoUrl` o `demoUrl` solo si existe un destino real.
 5. Ejecutar lint, pruebas y build.
@@ -234,7 +234,7 @@ Los textos pasan por interpolación JSX, que mantiene el escape por defecto de R
 
 1. Colocar el recurso en la carpeta temática correspondiente de `src/assets/technologies/`.
 2. Importarlo con `?no-inline` para mantenerlo como archivo externo y evitar inflar el JavaScript con SVG embebido.
-3. Añadir la entrada al grupo correspondiente de `dataTechnologies.js`.
+3. Añadir la entrada al grupo correspondiente de `technologies.js`.
 4. Usar `imageDark` cuando los colores requieran una variante para modo oscuro.
 5. Usar `invertOnDark` solo cuando el recurso sea compatible con inversión visual.
 
@@ -391,8 +391,8 @@ El workflow `.github/workflows/ci.yml` ejecuta instalación reproducible, prueba
 ### Nombres y módulos
 
 - Los componentes React usan PascalCase y nombres semánticos en inglés: `Experience`, `Project`, `ExperienceCard` y `ProjectCard`.
-- Los módulos de contenido usan nombres descriptivos: `dataExperience`, `dataProject`, `dataTechnologies` y `dataSection`.
-- La navegación se deriva de `dataSection` para mantener un único origen de ids y etiquetas.
+- Los módulos de contenido usan nombres descriptivos: `experience`, `project`, `technologies` y `section`.
+- La navegación se deriva de `section` para mantener un único origen de ids y etiquetas.
 
 ### Contratos estáticos
 
