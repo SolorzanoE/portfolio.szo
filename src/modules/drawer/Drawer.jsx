@@ -1,4 +1,4 @@
-import { dataSection } from "@/data/dataSection"
+import { section } from "@/data/section"
 import Box from "@mui/material/Box"
 import IconButton from "@mui/material/IconButton"
 import List from "@mui/material/List"
@@ -79,11 +79,11 @@ const Drawer = ({ open, close }) => {
         </Stack>
 
         <List sx={{ padding: 0 }}>
-          {Object.entries(dataSection).map(([key, section], idx) => (
+          {Object.entries(section).map(([key, item], idx) => (
             <ListItemButton
               key={key}
               draggable={false}
-              href={`#${section.id}`}
+              href={`#${item.id}`}
               onClick={close}
               disableRipple
               sx={{
@@ -118,7 +118,7 @@ const Drawer = ({ open, close }) => {
                     color: tokens.primaryInk
                   }}
                 >
-                  {section.name}
+                  {item.name}
                 </Typography>
               </Stack>
             </ListItemButton>

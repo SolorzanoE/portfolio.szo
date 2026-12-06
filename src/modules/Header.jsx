@@ -9,7 +9,7 @@ import { useColorScheme } from "@mui/material/styles"
 import DarkModeIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeIcon from '@mui/icons-material/LightModeOutlined';
 import MenuOutlined from "@mui/icons-material/MenuOutlined";
-import { dataSection } from "@/data/dataSection";
+import { section } from "@/data/section";
 import Drawer from "@/modules/drawer/Drawer";
 import { useState } from "react";
 import { useDesignSystem } from "@/context/DesignSystemContext";
@@ -99,12 +99,12 @@ function Header() {
             bgcolor: "transparent"
           }}
         >
-          {Object.entries(dataSection).map(([key, section]) => (
+          {Object.entries(section).map(([key, item]) => (
             <Button
               key={key}
               disableRipple
               draggable={false}
-              href={`#${section.id}`}
+              href={`#${item.id}`}
               sx={{
                 color: tokens.secondaryInk,
                 paddingInline: 1.75,
@@ -120,7 +120,7 @@ function Header() {
                 }
               }}
             >
-              {section.name}
+              {item.name}
             </Button>
           ))}
         </Stack>
