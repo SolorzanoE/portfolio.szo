@@ -20,7 +20,7 @@ export const project = [
     title: "MeenT",
     description: "Sistema para la gestión, personalización y envío de invitaciones digitales para eventos especiales con confirmación de pases en tiempo real.",
     image: meentImage,
-    technologies: ["Astro", "React", "TypeScript", "MongoDB", "Vite", "Tailwind CSS", "shadcn/ui"],
+    technologies: ["Astro", "React", "TypeScript", "MongoDB", "Tailwind CSS", "shadcn/ui"],
     demoUrl: "https://meent.vercel.app"
   },
   {
