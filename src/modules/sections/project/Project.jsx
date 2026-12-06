@@ -1,6 +1,7 @@
 import { project } from "@/data/project"
-import Grid from "@mui/material/Grid"
+import Box from "@mui/material/Box"
 import Stack from "@mui/material/Stack"
+import Masonry from "@mui/lab/Masonry"
 import ProjectCard from "./ProjectCard"
 import { section } from "@/data/section"
 import SectionHeader from "@/components/SectionHeader"
@@ -16,15 +17,21 @@ const Project = () => {
     >
       <SectionHeader eyebrow="Proyectos" title="Trabajos" italicWord="realizados" />
 
-      <Grid container spacing={{ xs: 2.5, md: 3 }}>
-        {project.map((data, idx) => (
-          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={data.title ?? idx}>
-            <MotionFade delay={idx * 0.1}>
-              <ProjectCard data={data} />
-            </MotionFade>
-          </Grid>
-        ))}
-      </Grid>
+      <Box>
+        <Masonry
+          columns={{ xs: 1, sm: 2, md: 3 }}
+          spacing={{ xs: 2.5, sm: 2.5, md: 3 }}
+          sx={{ width: "auto" }}
+        >
+          {project.map((data, idx) => (
+            <Box key={data.title ?? idx}>
+              <MotionFade delay={idx * 0.1}>
+                <ProjectCard data={data} />
+              </MotionFade>
+            </Box>
+          ))}
+        </Masonry>
+      </Box>
     </Stack>
   )
 }
