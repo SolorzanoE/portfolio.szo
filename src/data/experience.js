@@ -60,7 +60,7 @@ export const experience = [
     endDate: new Date("2025-09-26"),
     workType: "Freelancer",
     description: "Desarrollé interfaces y funcionalidades frontend utilizando React, organizando la aplicación mediante una arquitectura por capas para mejorar la separación de responsabilidades y facilitar el mantenimiento del código. También participé en el análisis de requerimientos y procesos del negocio, y diseñé e implementé un módulo de generación dinámica de reportes, además de reportes predefinidos adaptados a las necesidades operativas del sistema.",
-    technologies: ["Spring Framework", "PostgreSQL", "React", "JavaScript", "Java", "MUI"]
+    technologies: ["Spring Framework", "PostgreSQL", "React", "JavaScript", "Java", "MUI", "Apache HTTP Server"]
   },
   {
     title: "Database Manager",
