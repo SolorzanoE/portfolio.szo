@@ -36,7 +36,7 @@ const Technology = () => {
         paddingBlock: { xs: 8, md: 12 }
       }}
     >
-      <SectionHeader eyebrow="Tecnologías" title="Stack tecnológico" />
+      <SectionHeader eyebrow="Tecnologías" title="Stack" italicWord="tecnológico" />
 
       <Stack
         direction="row"
