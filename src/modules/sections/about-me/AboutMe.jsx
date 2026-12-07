@@ -94,21 +94,8 @@ const AboutMe = () => {
                     color: tokens.primaryInk
                   }}
                 >
-                Talk is cheap. Show me the code.
+                The beginning of something great.
                 </Typography>
-                <Stack direction="row" spacing={1.5} alignItems="center">
-                  <Box sx={{ width: 24, height: "1px", bgcolor: tokens.border }} />
-                  <Typography
-                    variant="overline"
-                    sx={{
-                      color: tokens.secondaryInk,
-                      letterSpacing: "0.08em",
-                      textTransform: "none"
-                    }}
-                  >
-                  Linus Torvalds
-                  </Typography>
-                </Stack>
               </Stack>
             </Box>
           </Grid>
