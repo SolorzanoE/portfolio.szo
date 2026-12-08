@@ -44,7 +44,7 @@ export const experience = [
     endDate: new Date("2026-10-01"),
     workType: "Freelancer",
     description: "Participé en el desarrollo de un sistema con Next.js para la trazabilidad del mantenimiento de unidades de transporte, utilizando Supabase (PostgreSQL) para la persistencia de datos. Colaboré con el cliente en la definición de requerimientos y la toma de decisiones clave. Adicionalmente, migré un sistema en producción de una infraestructura local a la nube con Vercel, Render, Neon y Cloudflare R2.",
-    technologies: ["Next.js", "TypeScript", "Supabase", "Cloudflare", "Tailwind CSS"]
+    technologies: ["Next.js", "TypeScript", "Supabase", "Cloudflare", "Tailwind CSS", "React"]
   },
   {
     title: "Software Engineer",
