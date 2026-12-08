@@ -31,11 +31,9 @@ const AboutMe = () => {
                   lineHeight: 1.75
                 }}
               >
-              Soy estudiante de último semestre en <strong style={{ color: tokens.primaryInk }}>Ingeniería en Desarrollo y 
-              Tecnologías de Software</strong>. A lo largo de mi formación, he consolidado mi 
-              perfil técnico y de liderazgo participando activamente en 
-              hackatones de alto nivel organizados por <strong style={{ color: tokens.primaryInk }}>Enactus y Apple</strong>.
+                Ingeniero de Software <strong style={{ color: tokens.primaryInk }}>(+2 años de experiencia)</strong> especializado en aplicaciones web y móviles, basadas en arquitecturas orientadas a servicios.
               </Typography>
+
               <Typography
                 sx={{
                   color: tokens.secondaryInk,
@@ -43,10 +41,10 @@ const AboutMe = () => {
                   lineHeight: 1.75
                 }}
               >
-              Cuento con experiencia práctica como <strong style={{ color: tokens.primaryInk }}>Desarrollador de Software Freelance
-              Subcontratado</strong>, colaborando de manera externa con empresas en la toma de decisiones 
-              técnicas y el desarrollo de productos bajo entornos colaborativos.
+                A lo largo de mi formación, he consolidado mi perfil técnico y de liderazgo participando activamente en 
+                hackatones de alto nivel organizados por <strong style={{ color: tokens.primaryInk }}>Enactus y Apple</strong>.
               </Typography>
+
               <Typography
                 sx={{
                   color: tokens.secondaryInk,
@@ -54,8 +52,10 @@ const AboutMe = () => {
                   lineHeight: 1.75
                 }}
               >
-              Actualmente, me encuentro diseñando y construyendo un <strong style={{ color: tokens.primaryInk }}>sistema de 
-              soporte de servicios</strong> basado en tickets.
+                Cuento con experiencia práctica como <strong style={{ color: tokens.primaryInk }}>Desarrollador de Software</strong>, 
+                colaborando de forma externa con empresas en la toma de decisiones técnicas, 
+                la traducción de modelos de negocio a soluciones tecnológicas y el desarrollo de 
+                productos en entornos ágiles.
               </Typography>
             </Stack>
           </Grid>
