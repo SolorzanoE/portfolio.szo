@@ -15,9 +15,9 @@ function ExperienceCard({ data = {} }) {
 
   const isCurrent = Boolean(data.startDate) && !data.endDate
   const startDate = data.startDate
-    ?.toLocaleDateString('es-ES', { month: 'short', year: 'numeric' }).replace('de', '')
+    ?.toLocaleDateString('es-ES', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace('de', '')
   const endDate = data.endDate
-    ?.toLocaleDateString('es-ES', { month: 'short', year: 'numeric' }).replace('de', '')
+    ?.toLocaleDateString('es-ES', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace('de', '')
 
   return (
     <Paper
